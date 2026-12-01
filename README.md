@@ -23,7 +23,7 @@ A service worker caches the app shell, so the screen also survives a fresh
 load without internet (wifi/ uitval, mini-PC herstart). The weather lookup
 fails silently and keeps the last known value.
 
-## Deployen
+## Deploy
 
 GitHub Pages serves the `gh-pages` branch (root). After changes on `main`:
 
