@@ -20,6 +20,11 @@ The page clicks into fullscreen. Corner-pin keystone handles appear while the
 mouse moves; the control panel does too.
 
 A service worker caches the app shell, so the screen also survives a fresh
+load without internet (wifi-uitval, mini-PC herstart). Zonder verbinding
+stopt het weer-effect (geen verregende of verouderde sneeuw) en komt vanzelf
+terug zodra de wifi er weer is.
+
+A service worker caches the app shell, so the screen also survives a fresh
 load without internet (wifi/ uitval, mini-PC herstart). The weather lookup
 fails silently and keeps the last known value.
 
@@ -49,7 +54,7 @@ The screen layers several particle effects, all monochrome on one canvas:
   - winter (dec–feb): sneeuwvlokken met kristaltakken
 - **Weer** — live regen of sneeuw via Open-Meteo (standaard Epe, of `?loc=`
   voor een vaste locatie; geen GPS, geen API-sleutel nodig). Ververst elke
-  30 min.
+  30 min; zonder verbinding stopt het effect tot de wifi terug is.
 - **Feest** — automatisch op de datum:
   - nieuwjaar (1 jan): vuurwerk
   - valentijn (14 feb): harten

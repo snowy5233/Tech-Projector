@@ -42,14 +42,20 @@ const readLocation = (): { lat: number; lon: number } | null => {
   return null;
 };
 
+/**
+ * Weer ophalen. `null` = droog (geen effect). Faalt (throw) bij een
+ * netwerk- of HTTP-fout, zodat de aanroeper het verschil weet tussen
+ * "droog" en "geen verbinding".
+ */
 const fetchWeather = async (lat: number, lon: number): Promise<Weather> => {
   const response = await fetch(
     `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=weather_code`,
   );
-  if (!response.ok) return null;
+  if (!response.ok) throw new Error(`weer-opvraag mislukt: ${response.status}`);
   const data = (await response.json()) as { current?: { weather_code?: number } };
   const code = data.current?.weather_code;
-  return code === undefined ? null : weatherCodeToWeather(code);
+  if (code === undefined) throw new Error('weer-opvraag mislukt: geen data');
+  return weatherCodeToWeather(code);
 };
 
 /**
@@ -69,11 +75,13 @@ export const useWeather = (): Weather => {
       const lon = fixed?.lon ?? DEFAULT_LON;
       try {
         const result = await fetchWeather(lat, lon);
-        if (cancelled || result === null) return;
+        if (cancelled) return;
         setWeather(result);
         cacheWeather(result);
       } catch {
-        /* geen netwerk: houd de cache */
+        /* Geen verbinding: het weer-effect stopt tot er weer internet is.
+         * Het rooster en de rest van het scherm lopen gewoon door. */
+        if (!cancelled) setWeather(null);
       }
     };
 
