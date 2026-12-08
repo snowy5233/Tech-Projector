@@ -98,7 +98,8 @@ Move the mouse to reveal the control panel (top left):
 - **grootte** — particle size multiplier (0.5x–50x, for a bit of goof)
 - **overgang** — blend the artwork theme into the next lesson's theme during
   the last/first minute of a slot
-- **mededeling** — scrolling ticker text at the bottom, with aan/uit toggle
+- **mededeling** — scrolling ticker text at the bottom, with aan/uit toggle;
+  meerdere berichten scheiden met `|` (bv. `warm eten|geld innemen`)
 - **lesuren** — day overview (all lessons + breaks, current one highlighted)
 
 ## URL parameters
@@ -118,7 +119,7 @@ Move the mouse to reveal the control panel (top left):
 | `?snelheid=<x>` | Animation speed for artwork and particles (any positive value) |
 | `?grootte=<x>` | Particle size multiplier (any positive value) |
 | `?overgang=uit` | Disable the transition blend |
-| `?mededeling=<tekst>` | Scrolling ticker text at the bottom |
+| `?mededeling=<tekst>` | Scrolling ticker text at the bottom; multiple messages separated by `\|` |
 | `?lesuren=uit` | Hide the day overview |
 | `?loc=lat,lon` | Fixed location for the weather lookup |
 
