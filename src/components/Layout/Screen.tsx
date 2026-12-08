@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import {
   eventCountdownGlitchLevel,
   formatEventCountdownNl,
-  isCountdownPassed,
+  isCountdownVisible,
 } from '../../lib/time';
 import { ARTWORK_MODE_COUNT, ARTWORK_MODE_IDS_INDEX } from '../Artwork/createArtworkModes';
 import type { DebugConfig } from '../../hooks/useDebugConfig';
@@ -131,7 +131,7 @@ export const Screen = ({
 
   const countdownText = formatEventCountdownNl(now);
   const glitchStyle = { '--glitch': eventCountdownGlitchLevel(now) } as CSSProperties;
-  const showCountdown = !isCountdownPassed(now);
+  const showCountdown = isCountdownVisible(now);
 
   return (
     <div className={`screen screen--${state.phase}`}>

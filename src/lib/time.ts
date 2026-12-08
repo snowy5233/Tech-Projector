@@ -1,4 +1,4 @@
-import { readCountdownConfig } from './clock-offset';
+import { readCountdownConfig, DEFAULT_COUNTDOWN_START_MS } from './clock-offset';
 
 export const WEEKDAYS_NL = [
   'zondag',
@@ -40,6 +40,11 @@ export const COUNTDOWN_LABEL = countdownConfig.label;
 /** True once the countdown target has passed — the countdown is then hidden. */
 export const isCountdownPassed = (from: Date): boolean =>
   from.getTime() >= COUNTDOWN_TARGET_MS;
+
+/** True als de countdown nu op het scherm mag staan: vanaf de start-tijd tot
+ * het doelmoment. Vóór de start-tijd blijft het scherm gewoon leeg. */
+export const isCountdownVisible = (from: Date): boolean =>
+  from.getTime() >= DEFAULT_COUNTDOWN_START_MS && !isCountdownPassed(from);
 
 /** "X Dagen XX uren XX Minuten XX Seconden", clamped at zero once passed. */
 export const formatEventCountdownNl = (from: Date): string => {

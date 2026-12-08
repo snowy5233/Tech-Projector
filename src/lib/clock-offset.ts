@@ -30,7 +30,9 @@ export interface CountdownConfig {
   label: string;
 }
 
-const DEFAULT_COUNTDOWN_TARGET_MS = Date.parse('2026-10-16T16:20:00+02:00');
+const DEFAULT_COUNTDOWN_TARGET_MS = Date.parse('2026-12-18T13:00:00+02:00');
+/** Vanaf dit moment mag de countdown op het scherm verschijnen. */
+export const DEFAULT_COUNTDOWN_START_MS = Date.parse('2026-12-14T08:30:00+02:00');
 const DEFAULT_COUNTDOWN_LABEL = 'Bijna Vakantie!';
 
 /**
