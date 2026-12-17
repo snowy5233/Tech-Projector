@@ -33,6 +33,8 @@
 
 .day-overview__label {
   white-space: nowrap;
+  /* Vaste breedte zodat de tijden van lesuren en pauzes netjes uitlijnen. */
+  min-width: 7ch;
 }
 
 .day-overview__time {
