@@ -18,6 +18,18 @@
   min-height: 0;
 }
 
+.screen__countdown {
+  position: relative;
+  margin-top: auto;
+  margin-bottom: calc(var(--u) * 1.5);
+  align-self: center;
+  padding: calc(var(--u) * 0.55) calc(var(--u) * 0.8);
+  background: var(--black);
+  font-size: calc(var(--u) * 1.6);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 @media (prefers-reduced-motion: reduce) {
 }
 

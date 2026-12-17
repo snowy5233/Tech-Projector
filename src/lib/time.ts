@@ -1,3 +1,5 @@
+import { readCountdownConfig, DEFAULT_COUNTDOWN_START_MS } from './clock-offset';
+
 export const WEEKDAYS_NL = [
   'zondag',
   'maandag',
@@ -27,6 +29,32 @@ export const formatDateNl = (date: Date): string =>
   `${WEEKDAYS_NL[date.getDay()]} ${date.getDate()} ${MONTHS_NL[date.getMonth()]}`;
 
 export const pad2 = (value: number): string => String(Math.floor(value)).padStart(2, '0');
+
+const countdownConfig = readCountdownConfig();
+
+/** Event countdown target — default vrijdag 16 oktober 16:20, override via `?tot=`. */
+export const COUNTDOWN_TARGET_MS = countdownConfig.targetMs;
+/** Dutch caption shown under the countdown, override via `?tekst=`. */
+export const COUNTDOWN_LABEL = countdownConfig.label;
+
+/** True once the countdown target has passed — the countdown is then hidden. */
+export const isCountdownPassed = (from: Date): boolean =>
+  from.getTime() >= COUNTDOWN_TARGET_MS;
+
+/** True als de countdown nu op het scherm mag staan: vanaf de start-tijd tot
+ * het doelmoment. Vóór de start-tijd blijft het scherm gewoon leeg. */
+export const isCountdownVisible = (from: Date): boolean =>
+  from.getTime() >= DEFAULT_COUNTDOWN_START_MS && !isCountdownPassed(from);
+
+/** "X Dagen XX uren XX Minuten XX Seconden", clamped at zero once passed. */
+export const formatEventCountdownNl = (from: Date): string => {
+  const total = Math.max(0, Math.ceil((COUNTDOWN_TARGET_MS - from.getTime()) / 1000));
+  const days = Math.floor(total / 86400);
+  const hours = Math.floor((total % 86400) / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
+  return `Nog ${days} dagen ${pad2(hours)} uren ${pad2(minutes)} minuten ${pad2(seconds)} seconden tot de vakantie!`;
+};
 
 export const minutesOfDay = (date: Date): number =>
   date.getHours() * 60 + date.getMinutes() + date.getSeconds() / 60 + date.getMilliseconds() / 60000;
@@ -65,3 +93,4 @@ export const formatRemainingNl = (seconds: number): string => {
 
 export const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
+

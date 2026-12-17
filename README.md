@@ -78,6 +78,8 @@ deeltjes, zodat het scherm nooit vol raakt.
   naar het thema van het volgende uur; in de eerste minuut loopt die
   overgang verder af
 - **Mededeling-ticker** — scrollende tekst onderaan het scherm
+- **Vakantie-countdown** — `Nog X dagen XX uren XX minuten XX seconden tot
+  de vakantie!` zolang de `?tot=`-datum niet gepasseerd is
 
 ## Control panel (paneel)
 
@@ -106,6 +108,8 @@ Move the mouse to reveal the control panel (top left):
 | --- | --- |
 | `?at=HH:MM` | Preview the screen at a given time |
 | `?dow=0-6` | Preview a weekday (0 = Sunday) |
+| `?tot=<moment>` | Event countdown target (e.g. `2026-10-16T16:20`) |
+| `?tekst=<label>` | Countdown caption |
 | `?art=<id>` | Force one artwork theme (`?art=waves`, `?art=uit` for off) |
 | `?seizoen=<id\|uit>` | Force one season (lente, zomer, herfst, winter) |
 | `?weer=<regen\|sneeuw\|uit>` | Force weather |

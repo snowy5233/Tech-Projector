@@ -1,5 +1,7 @@
 import { formatSlotTime } from '../../data/schedule';
 import {
+  formatEventCountdownNl,
+  isCountdownVisible,
 } from '../../lib/time';
 import { ARTWORK_MODE_COUNT, ARTWORK_MODE_IDS_INDEX } from '../Artwork/createArtworkModes';
 import type { DebugConfig } from '../../hooks/useDebugConfig';
@@ -125,6 +127,8 @@ export const Screen = ({
       ? 0.4
       : 0.12;
 
+  const countdownText = formatEventCountdownNl(now);
+  const showCountdown = isCountdownVisible(now);
 
   return (
     <div className={`screen screen--${state.phase}`}>
@@ -156,6 +160,9 @@ export const Screen = ({
           brand={afterHours}
         />
 
+        {showCountdown && (
+          <p className="screen__countdown u-mono">{countdownText}</p>
+        )}
       </div>
 
       {debug && (
